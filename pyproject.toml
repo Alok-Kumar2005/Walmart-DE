@@ -1,0 +1,16 @@
+[project]
+name = "walmart-de"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.7.0",
+    "langchain-core>=0.3",
+    "langchain-groq>=0.2",
+    "pandas>=2.0",
+    "psycopg2-binary>=2.9",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+    "streamlit>=1.35",
+]

@@ -1,0 +1,24 @@
+services:
+  source_postgres:
+    image: postgres:16
+    container_name: walmart_source_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-walmart_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-walmart_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-walmart_db}
+    ports:
+      # host port 5433 -> container 5432 (avoids clashing with Airflow's own Postgres)
+      - "${POSTGRES_PORT:-5434}:5432"
+    # logical WAL only matters if you later want real CDC (Debezium / logical replication)
+    command: ["postgres", "-c", "wal_level=logical"]
+    volumes:
+      - source_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-walmart_user} -d ${POSTGRES_DB:-walmart_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  source_pgdata:
