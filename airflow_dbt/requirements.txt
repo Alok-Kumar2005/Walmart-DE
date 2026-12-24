@@ -7,3 +7,5 @@ langchain-groq
 langchain-core
 dbt-core
 dbt-databricks
+airflow-operators
+apache-airflow
