@@ -5,3 +5,5 @@ python-dotenv
 langchain
 langchain-groq
 langchain-core
+dbt-core
+dbt-databricks
