@@ -1,0 +1,16 @@
+models:
+    - name: products_t
+      columns: 
+        - name: product_id
+          data_tests:
+            - not null
+            - unique:
+                config:
+                    where: "price > 0"
+
+    - name: orderd_t
+      columns: 
+        - name: order_id
+          data_tests:
+            - not null
+            - unique

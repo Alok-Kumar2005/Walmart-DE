@@ -19,5 +19,14 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   walmart_project:
     # Config indicated by + and applies to all files under models/example/
-    example:
-      +materialized: view
+    silver_t:
+      +materialized: table
+      +schmema: silver_t
+    silver_b:
+      +materialized: table
+      +schema: silver_b
+    gold:
+      +materialized: table
+      +schema: gold
+      ephemeral: 
+        +materialized: ephemeral
